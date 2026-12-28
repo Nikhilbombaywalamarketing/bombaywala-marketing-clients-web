@@ -11,7 +11,12 @@ import {
 import SEO from "../components/shared/SEO";
 import FadeInUp from "../components/shared/FadeInUp";
 import PracticeIcon from "../components/shared/PracticeIcon";
-import logo from "../assets/images/logo.jpg";
+import founderPortrait from "../assets/images/founder-portrait.jpg";
+import officeFounderDesk from "../assets/images/office-founder-desk.jpg";
+import officeEntrance from "../assets/images/office-entrance.jpg";
+import officeWorkstation from "../assets/images/office-workstation.jpg";
+import officeDeskDetail from "../assets/images/office-desk-detail.jpg";
+import founderCourthouse from "../assets/images/founder-courthouse.jpg";
 import {
   siteConfig,
   stats,
@@ -113,12 +118,43 @@ export default function Home() {
             className="hidden lg:flex justify-center"
           >
             <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-gold/10 blur-3xl scale-110" />
-              <img
-                src={logo}
-                alt={siteConfig.brandName}
-                className="relative w-80 h-80 object-contain rounded-full ring-1 ring-gold/30 p-6 bg-cream/[0.03]"
-              />
+              <div className="absolute inset-0 rounded-2xl bg-gold/10 blur-3xl scale-110" />
+              <div className="relative w-80 rounded-2xl overflow-hidden ring-1 ring-gold/30 shadow-2xl">
+                <img
+                  src={founderPortrait}
+                  alt={siteConfig.founder.displayName}
+                  className="w-full h-[26rem] object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--navy-dark))]/70 via-transparent to-transparent" />
+              </div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+                className="absolute -bottom-6 -left-6 bg-cream text-navy px-5 py-4 rounded-sm shadow-xl border-l-2 border-gold"
+              >
+                <p className="font-serif text-2xl text-navy">
+                  {siteConfig.founder.successRatio}
+                </p>
+                <p className="text-[0.65rem] uppercase tracking-wide text-muted mt-0.5">
+                  Success Ratio
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.75 }}
+                className="absolute -top-5 -right-5 bg-navy px-4 py-3 rounded-sm shadow-xl ring-1 ring-gold/30"
+              >
+                <p className="font-serif text-xl text-gold-light">
+                  {siteConfig.founder.casesHandled}
+                </p>
+                <p className="text-[0.6rem] uppercase tracking-wide text-cream/60 mt-0.5">
+                  Matters Handled
+                </p>
+              </motion.div>
             </div>
           </motion.div>
         </div>
@@ -189,6 +225,60 @@ export default function Home() {
               <ArrowRight size={16} />
             </Link>
           </FadeInUp>
+        </div>
+      </section>
+
+      {/* Inside the chambers */}
+      <section className="pg-section bg-white">
+        <div className="max-w">
+          <FadeInUp className="max-w-2xl">
+            <span className="overline">Our Office</span>
+            <h2 className="mt-4 text-3xl sm:text-4xl text-navy">
+              Inside the Chambers
+            </h2>
+            <p className="mt-4 text-muted leading-relaxed">
+              A working Fort, Mumbai practice — direct access to the
+              advocate, not a waiting room of junior associates.
+            </p>
+          </FadeInUp>
+
+          <div className="mt-12 grid grid-cols-2 auto-rows-[8rem] md:grid-cols-4 md:auto-rows-[11rem] gap-4">
+            <FadeInUp className="col-span-2 row-span-2 overflow-hidden rounded-sm group">
+              <img
+                src={officeFounderDesk}
+                alt="Advocate Saxena at work in chambers"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+            </FadeInUp>
+            <FadeInUp delay={0.08} className="overflow-hidden rounded-sm group">
+              <img
+                src={officeEntrance}
+                alt="SAS Law Associates office entrance"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+            </FadeInUp>
+            <FadeInUp delay={0.14} className="overflow-hidden rounded-sm group">
+              <img
+                src={officeWorkstation}
+                alt="Legal staff at work in the office"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+            </FadeInUp>
+            <FadeInUp delay={0.2} className="overflow-hidden rounded-sm group">
+              <img
+                src={officeDeskDetail}
+                alt="Chambers workspace"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+            </FadeInUp>
+            <FadeInUp delay={0.26} className="overflow-hidden rounded-sm group">
+              <img
+                src={founderCourthouse}
+                alt="Advocate Saxena outside court"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+            </FadeInUp>
+          </div>
         </div>
       </section>
 

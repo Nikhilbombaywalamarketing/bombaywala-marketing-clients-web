@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import SEO from "../components/shared/SEO";
 import PageHero from "../components/shared/PageHero";
 import FadeInUp from "../components/shared/FadeInUp";
-import logo from "../assets/images/logo.jpg";
+import founderPortrait from "../assets/images/founder-portrait.jpg";
 import { siteConfig, trustSignals, usps } from "../lib/config";
 
 export default function About() {
@@ -27,10 +28,15 @@ export default function About() {
         <div className="max-w grid lg:grid-cols-[0.85fr_1.15fr] gap-14 items-start">
           <FadeInUp>
             <div className="panel gold-border-top p-8 sm:p-10 sticky top-28">
-              <img
-                src={logo}
-                alt={siteConfig.brandName}
-                className="w-24 h-24 rounded-full object-cover ring-1 ring-gold/30 mx-auto"
+              <motion.img
+                src={founderPortrait}
+                alt={f.displayName}
+                initial={{ opacity: 0, scale: 0.96 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, ease: "easeOut" }}
+                whileHover={{ scale: 1.03 }}
+                className="w-40 h-48 object-cover object-top rounded-sm ring-1 ring-gold/30 mx-auto shadow-sm"
               />
               <p className="mt-6 text-center font-serif text-xl text-navy">
                 {f.displayName}
